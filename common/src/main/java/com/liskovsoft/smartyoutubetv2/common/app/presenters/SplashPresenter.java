@@ -12,6 +12,7 @@ import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences;
 import com.liskovsoft.sharedutils.rx.RxHelper;
 import com.liskovsoft.smartyoutubetv2.common.R;
+import com.liskovsoft.smartyoutubetv2.common.app.models.data.Playlist;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.service.VideoStateService;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.base.BasePresenter;
@@ -255,13 +256,28 @@ public class SplashPresenter extends BasePresenter<SplashView> {
             String videoId = IntentExtractor.extractVideoId(intent);
 
             if (videoId != null) {
-                long timeMs = IntentExtractor.extractVideoTimeMs(intent);
-                PlaybackPresenter playbackPresenter = PlaybackPresenter.instance(getContext());
-                boolean finishOnEnded = IntentExtractor.hasFinishOnEndedFlag(intent);
-                boolean incognito = IntentExtractor.isIncognitoIntent(intent);
-                playbackPresenter.openVideo(videoId, finishOnEnded, timeMs, incognito);
+                String action = IntentExtractor.extractAction(intent);
 
-                enablePlayerOnlyModeIfNeeded(intent);
+                if (action != null) {
+                    switch (action) {
+                        case "queue_add":
+                            Playlist.instance().addToQueue(Video.from(videoId));
+                            MessageHelpers.showLongMessage(getContext(), R.string.video_added_to_queue);
+                            break;
+                        case "queue_remove":
+                            Playlist.instance().remove(Video.from(videoId));
+                            MessageHelpers.showLongMessage(getContext(), R.string.video_removed_from_queue);
+                            break;
+                    }
+                } else {
+                    long timeMs = IntentExtractor.extractVideoTimeMs(intent);
+                    PlaybackPresenter playbackPresenter = PlaybackPresenter.instance(getContext());
+                    boolean finishOnEnded = IntentExtractor.hasFinishOnEndedFlag(intent);
+                    boolean incognito = IntentExtractor.isIncognitoIntent(intent);
+                    playbackPresenter.openVideo(videoId, finishOnEnded, timeMs, incognito);
+
+                    enablePlayerOnlyModeIfNeeded(intent);
+                }
 
                 return true;
             }

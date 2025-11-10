@@ -15,6 +15,7 @@ import java.util.regex.Pattern;
 public class IntentExtractor {
     public static final String RESTART_INTENT = "RESTART_INTENT";
     public static final String INCOGNITO_INTENT = "INCOGNITO_INTENT";
+    private static final String ACTION_KEY = "action";
     private static final String TAG = IntentExtractor.class.getSimpleName();
     /**
      * Browser: https://www.youtube.com/results?search_query=twice<br/>
@@ -336,5 +337,15 @@ public class IntentExtractor {
 
     public static boolean isATVIntent(Intent intent) {
         return intent != null && intent.getBooleanExtra(GlobalConstants.ATV_INTENT, false);
+    }
+
+    public static String extractAction(Intent intent) {
+        if (isEmptyIntent(intent)) {
+            return null;
+        }
+
+        UrlQueryString parser = UrlQueryStringFactory.parse(extractUri(intent));
+
+        return parser.get(ACTION_KEY);
     }
 }

@@ -84,6 +84,21 @@ public class Playlist {
         stripPrevItem();
     }
 
+    /**
+     * Adds a video to the end of the playlist without interrupting the current video.
+     *
+     * @param video to be added to the playlist.
+     */
+    public void addToQueue(Video video) {
+        if (Video.isEmpty(video)) {
+            return;
+        }
+
+        if (!mPlaylist.contains(video)) {
+            mPlaylist.add(video);
+        }
+    }
+
     public void next(Video video) {
         if (Video.isEmpty(video)) {
             return;
