@@ -710,4 +710,6 @@
     <string name="dont_resize_video_to_fit_dialog">Don\'t resize video to fit dialog</string>
     <string name="typing_corrections">Disable auto-correction while typing text</string>
     <string name="suggestions_horizontally_scrolled">Horizontally scrolled Suggestions</string>
+    <string name="video_added_to_queue">Video added to queue</string>
+    <string name="video_removed_from_queue">Video removed from queue</string>
 </resources>
